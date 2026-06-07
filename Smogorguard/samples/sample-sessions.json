@@ -1,0 +1,27 @@
+[
+  {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "name": "Sample Client Session",
+    "type": "Client",
+    "status": "MissingRequiredData",
+    "serverAddress": "vpn.example.com",
+    "serverPort": 51820,
+    "serverPublicKey": "sample-server-public-key-replace-me",
+    "clientPublicKey": "",
+    "protectedPrivateKey": "sample-protected-private-key-placeholder",
+    "vpnAddress": "10.8.0.2/32",
+    "allowedIPs": "10.8.0.0/24",
+    "dns": "1.1.1.1",
+    "mtu": 1420,
+    "persistentKeepalive": 25,
+    "fullTunnelEnabled": false,
+    "killSwitchEnabled": false,
+    "autoStartEnabled": false,
+    "createdAt": "2026-06-07T00:00:00+00:00",
+    "updatedAt": "2026-06-07T00:00:00+00:00",
+    "lastConnectionTime": null,
+    "lastHandshakeTime": null,
+    "bytesReceived": null,
+    "bytesSent": null
+  }
+]

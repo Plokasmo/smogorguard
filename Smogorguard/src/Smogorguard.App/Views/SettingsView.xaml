@@ -1,0 +1,70 @@
+<UserControl x:Class="Smogorguard.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource SurfaceBorderStyle}">
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top"
+                        Margin="0,0,0,16">
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Text="{Binding Summary}"
+                           Margin="0,10,0,12"
+                           Style="{StaticResource BodyTextStyle}"
+                           TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Save"
+                            Command="{Binding SaveCommand}"
+                            Margin="0,0,8,0" />
+                    <Button Content="Reload"
+                            Command="{Binding ReloadCommand}" />
+                </StackPanel>
+                <TextBlock Text="{Binding StatusMessage}"
+                           Margin="0,10,0,0"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="{Binding Settings.Theme, StringFormat=Current theme: {0}}"
+                               Style="{StaticResource MutedTextStyle}" />
+                    <TextBlock Text="{Binding SettingsPath}"
+                               Margin="0,8,0,18"
+                               Style="{StaticResource MutedTextStyle}"
+                               TextWrapping="Wrap" />
+
+                    <CheckBox Content="Enable Pro Mode / Advanced Mode"
+                              IsChecked="{Binding Settings.AdvancedModeEnabled}"
+                              ToolTip="Shows advanced planning and technical options. It does not bypass permission prompts."
+                              Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding AdvancedModeDescription}"
+                               Margin="0,0,0,14"
+                               Style="{StaticResource BodyTextStyle}"
+                               TextWrapping="Wrap" />
+
+                    <CheckBox Content="Ask before every external action"
+                              IsChecked="{Binding Settings.RequireConfirmationForEveryExternalAction}"
+                              ToolTip="When enabled, Smogorguard must ask before installing dependencies, elevating, changing tunnels, routing, firewall, kill switch, UPnP, or startup behavior."
+                              Margin="0,0,0,8" />
+                    <CheckBox Content="Start minimized"
+                              IsChecked="{Binding Settings.StartMinimized}"
+                              ToolTip="Saved as a preference for now. Startup behavior is not implemented yet."
+                              Margin="0,0,0,8" />
+                    <CheckBox Content="Verbose logging"
+                              IsChecked="{Binding Settings.EnableVerboseLogging}"
+                              ToolTip="Verbose logging writes more detail for debugging. It may include more technical information."
+                              Margin="0,0,0,18" />
+
+                    <TextBlock Text="Debugging" Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Text="Use these only when testing or when the app gets into a bad local state."
+                               Margin="0,8,0,12"
+                               Style="{StaticResource BodyTextStyle}"
+                               TextWrapping="Wrap" />
+                    <Button Content="Full restart"
+                            Command="{Binding FullRestartCommand}"
+                            HorizontalAlignment="Left"
+                            ToolTip="Deletes Smogorguard user settings and saved sessions after two confirmations. It does not change WireGuard, firewall, routing, or Windows services." />
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>

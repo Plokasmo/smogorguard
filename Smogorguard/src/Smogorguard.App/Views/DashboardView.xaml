@@ -1,0 +1,49 @@
+<UserControl x:Class="Smogorguard.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource SurfaceBorderStyle}">
+        <StackPanel>
+            <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleTextStyle}" />
+            <TextBlock Text="{Binding Summary}"
+                       Margin="0,10,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+            <Button Content="Refresh status"
+                    Command="{Binding RefreshStatusCommand}"
+                    HorizontalAlignment="Left"
+                    Margin="0,16,0,0" />
+            <TextBlock Text="{Binding ConnectionState}"
+                       Margin="0,18,0,0"
+                       Style="{StaticResource PageTitleTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding ConnectionSummary}"
+                       Margin="0,8,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding WindowsStatus}"
+                       Margin="0,18,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding AdminStatus}"
+                       Margin="0,8,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding WireGuardStatus}"
+                       Margin="0,8,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding WireGuardCliStatus}"
+                       Margin="0,8,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding LogWriteStatus}"
+                       Margin="0,8,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding SessionWriteStatus}"
+                       Margin="0,8,0,0"
+                       Style="{StaticResource BodyTextStyle}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

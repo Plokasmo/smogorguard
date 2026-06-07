@@ -1,0 +1,134 @@
+<UserControl x:Class="Smogorguard.App.Views.ClientView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource SurfaceBorderStyle}">
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top"
+                        Margin="0,0,0,16">
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Text="{Binding Summary}"
+                           Margin="0,10,0,8"
+                           Style="{StaticResource BodyTextStyle}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding SafetyMessage}"
+                           Margin="0,0,0,12"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextWrapping="Wrap" />
+                <WrapPanel>
+                    <Button Content="Generate client keys"
+                            Command="{Binding GenerateClientKeysCommand}"
+                            Margin="0,0,8,8" />
+                    <Button Content="Validate client setup"
+                            Command="{Binding ValidateCommand}"
+                            Margin="0,0,8,8" />
+                    <Button Content="Generate config preview"
+                            Command="{Binding GenerateConfigCommand}"
+                            Margin="0,0,8,8" />
+                    <Button Content="Save client draft"
+                            Command="{Binding SaveDraftSessionCommand}"
+                            Margin="0,0,8,8" />
+                    <Button Content="Save config file"
+                            Command="{Binding SaveConfigFileCommand}"
+                            Margin="0,0,8,8" />
+                    <Button Content="Install client tunnel"
+                            Command="{Binding InstallClientTunnelCommand}"
+                            Margin="0,0,8,8" />
+                    <Button Content="Remove client tunnel"
+                            Command="{Binding RemoveClientTunnelCommand}"
+                            Margin="0,0,8,8" />
+                </WrapPanel>
+                <TextBlock Text="{Binding StatusMessage}"
+                           Margin="0,10,0,0"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding SavedClientConfigPath}"
+                           Margin="0,6,0,0"
+                           Style="{StaticResource MutedTextStyle}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0"
+                                Margin="0,0,16,0">
+                        <TextBlock Text="Quick setup" Style="{StaticResource PageTitleTextStyle}" />
+
+                        <TextBlock Text="Session name" Style="{StaticResource MutedTextStyle}" Margin="0,14,0,0" />
+                        <TextBox Text="{Binding SessionName, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Server public IP, domain, or DDNS hostname" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ServerEndpoint, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+                        <TextBlock Text="This is the public endpoint clients connect to. Public internet mode usually needs port forwarding or a reachable public server."
+                                   Style="{StaticResource MutedTextStyle}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,-6,0,12" />
+
+                        <TextBlock Text="Server port" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ServerPort, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Server public key" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ServerPublicKey, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Client private key" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ClientPrivateKey, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Client public key" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ClientPublicKey, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Client VPN address" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ClientVpnAddress, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Allowed IPs custom text" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding AllowedIPs, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,8" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Button Content="Use split tunnel"
+                                    Command="{Binding UseSplitTunnelAllowedIpsCommand}"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Use full tunnel"
+                                    Command="{Binding UseFullTunnelAllowedIpsCommand}" />
+                        </StackPanel>
+
+                        <TextBlock Text="DNS" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding Dns, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <CheckBox Content="Full tunnel preference"
+                                  IsChecked="{Binding FullTunnelEnabled}" />
+                        <TextBlock Text="Full tunnel routes this PC's internet traffic through the server after the tunnel is installed. Installing the tunnel requires explicit confirmation."
+                                   Margin="24,4,0,0"
+                                   Style="{StaticResource MutedTextStyle}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Margin="16,0,0,0">
+                        <TextBlock Text="Generated client config preview" Style="{StaticResource PageTitleTextStyle}" />
+                        <TextBox Text="{Binding GeneratedClientConfig, Mode=OneWay}"
+                                 Margin="0,14,0,0"
+                                 MinHeight="560"
+                                 FontFamily="Consolas"
+                                 FontSize="12"
+                                 IsReadOnly="True"
+                                 AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"
+                                 HorizontalScrollBarVisibility="Auto"
+                                 TextWrapping="NoWrap" />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>

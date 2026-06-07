@@ -1,0 +1,167 @@
+<UserControl x:Class="Smogorguard.App.Views.SetupWizardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource SurfaceBorderStyle}">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock Text="{Binding Summary}"
+                           Margin="0,10,0,20"
+                           Style="{StaticResource BodyTextStyle}"
+                           TextWrapping="Wrap" />
+                <ItemsControl ItemsSource="{Binding Steps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}"
+                                       Margin="0,0,0,10"
+                                       Style="{StaticResource BodyTextStyle}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1"
+                Style="{StaticResource SurfaceBorderStyle}"
+                Margin="18,0,0,0">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top"
+                            Margin="0,0,0,16">
+                    <TextBlock Text="{Binding CurrentStepTitle}" Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Text="{Binding CurrentStepQuestion}"
+                               Margin="0,8,0,0"
+                               FontSize="18"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding CurrentStepHelp}"
+                               Margin="0,10,0,12"
+                               Style="{StaticResource BodyTextStyle}"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Back"
+                                Command="{Binding BackCommand}"
+                                Margin="0,0,8,0" />
+                        <Button Content="Next"
+                                Command="{Binding NextCommand}"
+                                Visibility="{Binding NextButtonVisibility}"
+                                Margin="0,0,8,0" />
+                        <Button Content="Validate settings"
+                                Command="{Binding ValidateWizardSettingsCommand}"
+                                Visibility="{Binding ValidateButtonVisibility}"
+                                Margin="0,0,8,0" />
+                        <Button Content="Create draft session"
+                                Command="{Binding CreateDraftSessionCommand}"
+                                Visibility="{Binding CreateButtonVisibility}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Margin="0,10,0,0"
+                               Style="{StaticResource MutedTextStyle}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                    <StackPanel Visibility="{Binding RoleStepVisibility}">
+                        <UniformGrid Columns="2"
+                                     Margin="0,0,0,12">
+                            <Button Content="Client"
+                                    Command="{Binding SelectClientRoleCommand}"
+                                    Margin="0,0,8,0"
+                                    Padding="18,14" />
+                            <Button Content="Server"
+                                    Command="{Binding SelectServerRoleCommand}"
+                                    Margin="8,0,0,0"
+                                    Padding="18,14" />
+                        </UniformGrid>
+                        <TextBlock Text="{Binding SelectedRoleSummary}"
+                                   Style="{StaticResource BodyTextStyle}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding DependencyStepVisibility}">
+                        <TextBlock Text="This PC check" Style="{StaticResource MutedTextStyle}" />
+                        <TextBlock Text="{Binding DependencySummary}"
+                                   Margin="0,6,0,10"
+                                   Style="{StaticResource BodyTextStyle}"
+                                   TextWrapping="Wrap" />
+                        <Button Content="Refresh checks"
+                                Command="{Binding RefreshDependencyStatusCommand}"
+                                HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding BasicsStepVisibility}">
+                        <TextBlock Text="Session name" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding SessionName, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Server IP, domain, or DDNS hostname" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ServerAddress, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="WireGuard port" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding ServerPort, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="VPN address for this PC" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding VpnAddress, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <TextBlock Text="Allowed IPs custom text" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding AllowedIPs, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,8" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Button Content="Use split tunnel"
+                                    Command="{Binding UseSplitTunnelAllowedIpsCommand}"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Use full tunnel"
+                                    Command="{Binding UseFullTunnelAllowedIpsCommand}" />
+                        </StackPanel>
+
+                        <TextBlock Text="DNS" Style="{StaticResource MutedTextStyle}" />
+                        <TextBox Text="{Binding Dns, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,6,0,12" />
+
+                        <CheckBox Content="Full tunnel preference"
+                                  IsChecked="{Binding FullTunnelEnabled}">
+                            <CheckBox.ToolTip>
+                                <ToolTip Placement="Top">
+                                    <TextBlock Width="340"
+                                               TextWrapping="Wrap"
+                                               Text="Full tunnel means client internet traffic would route through the VPN server. Real routing changes will require explicit confirmation." />
+                                </ToolTip>
+                            </CheckBox.ToolTip>
+                        </CheckBox>
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding ReviewStepVisibility}">
+                        <TextBlock Text="{Binding ReviewSummary}"
+                                   Margin="0,0,0,12"
+                                   Style="{StaticResource BodyTextStyle}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding PermissionSummary}"
+                                   Style="{StaticResource BodyTextStyle}"
+                                   TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding PermissionRequirements}"
+                                      Margin="0,10,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,8">
+                                        <TextBlock Text="{Binding Title}" />
+                                        <TextBlock Text="{Binding Reason}"
+                                                   Style="{StaticResource MutedTextStyle}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

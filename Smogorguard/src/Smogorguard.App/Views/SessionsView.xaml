@@ -1,0 +1,199 @@
+<UserControl x:Class="Smogorguard.App.Views.SessionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource SurfaceBorderStyle}">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Text="{Binding Summary}"
+                               Margin="0,10,0,0"
+                               Style="{StaticResource BodyTextStyle}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SessionStorePath}"
+                               Margin="0,12,0,0"
+                               Style="{StaticResource MutedTextStyle}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom"
+                            Margin="0,16,0,0">
+                    <Button Content="Add" Command="{Binding AddSessionCommand}" Margin="0,0,0,8" />
+                    <Button Content="Duplicate" Command="{Binding DuplicateSessionCommand}" />
+                </StackPanel>
+
+                <ListBox ItemsSource="{Binding Sessions}"
+                         SelectedItem="{Binding SelectedSession}"
+                         Margin="0,18,0,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" />
+                                <TextBlock Text="{Binding Status}"
+                                           Margin="0,3,0,0"
+                                           Style="{StaticResource MutedTextStyle}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1"
+                Style="{StaticResource SurfaceBorderStyle}"
+                Margin="18,0,0,0">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top"
+                            Margin="0,0,0,16">
+                    <TextBlock Text="Session Details" Style="{StaticResource PageTitleTextStyle}" />
+                    <TextBlock Text="Private keys are protected at rest with Windows DPAPI when sessions are saved. Exported .conf files contain the plain WireGuard config by design."
+                               Margin="0,10,0,12"
+                               Style="{StaticResource BodyTextStyle}"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Settings"
+                                Command="{Binding ShowSettingsSectionCommand}"
+                                Margin="0,0,8,0" />
+                        <Button Content="Connection"
+                                Command="{Binding ShowConnectionSectionCommand}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Margin="0,10,0,0"
+                               Style="{StaticResource MutedTextStyle}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <StackPanel Visibility="{Binding SettingsSectionVisibility}">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <Button Content="Save settings"
+                                        Command="{Binding SaveSessionsCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="Validate settings"
+                                        Command="{Binding ValidateSelectedSessionCommand}"
+                                        Visibility="{Binding ValidateSelectedSessionButtonVisibility}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="Reload"
+                                        Command="{Binding ReloadSessionsCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="Delete session"
+                                        Command="{Binding DeleteSessionCommand}" />
+                            </StackPanel>
+
+                            <TextBlock Text="Session type" Style="{StaticResource MutedTextStyle}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,8">
+                                <Button Content="Client"
+                                        Command="{Binding SetSelectedSessionClientCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="Server"
+                                        Command="{Binding SetSelectedSessionServerCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding SelectedSessionTypeSummary}"
+                                       Margin="0,0,0,14"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       TextWrapping="Wrap" />
+
+                            <TextBlock Text="Name" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.Name, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="Server IP, IPv6, domain, or DDNS hostname" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.ServerAddress, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="Server port" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.ServerPort, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="VPN address" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.VpnAddress, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="Allowed IPs custom text" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.AllowedIPs, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,8" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Button Content="Use split tunnel"
+                                        Command="{Binding UseSplitTunnelAllowedIpsCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="Use full tunnel"
+                                        Command="{Binding UseFullTunnelAllowedIpsCommand}" />
+                            </StackPanel>
+
+                            <TextBlock Text="Server public key" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.ServerPublicKey, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="Private key" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.PrivateKey, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="DNS" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.Dns, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="MTU" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.Mtu, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <TextBlock Text="Persistent keepalive" Style="{StaticResource MutedTextStyle}" />
+                            <TextBox Text="{Binding SelectedSession.PersistentKeepalive, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,6,0,12" />
+
+                            <CheckBox Content="Full tunnel preference"
+                                      IsChecked="{Binding SelectedSession.FullTunnelEnabled}"
+                                      Margin="0,4,0,8" />
+                            <TextBlock Text="Full tunnel would route client internet traffic through the VPN server. Real routing changes will require explicit confirmation."
+                                       Margin="24,-4,0,10"
+                                       Style="{StaticResource MutedTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <CheckBox Content="Kill switch preference (not implemented yet)"
+                                      IsChecked="{Binding SelectedSession.KillSwitchEnabled}"
+                                      ToolTip="Kill switch would block non-VPN traffic if the VPN drops. It is not implemented yet and will require warnings plus emergency restore."
+                                      Margin="0,0,0,8" />
+                            <CheckBox Content="Auto-start preference (not implemented yet)"
+                                      IsChecked="{Binding SelectedSession.AutoStartEnabled}"
+                                      ToolTip="Auto-start would run Smogorguard after login. It is only saved as a preference right now."
+                                      Margin="0,0,0,18" />
+
+                            <TextBlock Text="{Binding SelectedSessionValidationText}"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding ConnectionSectionVisibility}">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <Button Content="Import .conf"
+                                        Command="{Binding ImportConfigCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="Export .conf"
+                                        Command="{Binding ExportConfigCommand}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="Validate settings"
+                                        Command="{Binding ValidateSelectedSessionCommand}"
+                                        Visibility="{Binding ValidateSelectedSessionButtonVisibility}" />
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding ConnectionStatusText}"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="Connect and disconnect buttons will appear here after WireGuard integration is implemented. They will always ask permission before creating, starting, stopping, or removing tunnel services."
+                                       Margin="0,12,0,12"
+                                       Style="{StaticResource MutedTextStyle}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedSessionValidationText}"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
